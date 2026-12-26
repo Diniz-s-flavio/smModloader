@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SHModLoader.Core</name>
+    </assembly>
+    <members>
+        <member name="T:SHModLoader.Achar">
+            <summary>
+            Procura coisas no Jogo.dll sem depender dos nomes ofuscados, que podem mudar a cada versao.
+            Nomes de propriedades, de muitos campos e os textos do jogo costumam sobreviver.
+            </summary>
+        </member>
+        <member name="M:SHModLoader.Achar.Tipo(System.String[])">
+            <summary>O unico tipo que declara todos esses campos/propriedades. Erro se houver zero ou varios.</summary>
+        </member>
+        <member name="M:SHModLoader.Achar.MetodosComTexto(System.String)">
+            <summary>Metodos que usam exatamente esse texto. A primeira busca le o jogo todo; as outras sao imediatas.</summary>
+        </member>
+        <member name="M:SHModLoader.Achar.Metodo(System.String[])">
+            <summary>O unico metodo que usa todos esses textos. Erro se houver zero ou varios.</summary>
+        </member>
+        <member name="M:SHModLoader.Achar.Inteiros(System.Byte[])">
+            <summary>Constantes inteiras que o IL empilha, em ordem.</summary>
+        </member>
+        <member name="M:SHModLoader.Achar.Instrucoes(System.Byte[])">
+            <summary>Cada instrucao e a posicao do seu operando.</summary>
+        </member>
+        <member name="P:SHModLoader.Carregador.Ativos">
+            <summary>Situacao desta execucao, para a tela de mods.</summary>
+        </member>
+        <member name="T:SHModLoader.InfoMod">
+            <summary>Conteudo do mod.json.</summary>
+        </member>
+        <member name="P:SHModLoader.InfoMod.Dll">
+            <summary>DLL do mod de codigo, relativa a pasta do mod. Vazio = so conteudo.</summary>
+        </member>
+        <member name="P:SHModLoader.InfoMod.Dependencias">
+            <summary>Ids de mods que precisam carregar antes deste.</summary>
+        </member>
+        <member name="P:SHModLoader.JsonCatalogo.InfoMod">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SHModLoader.JsonCatalogo.String">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SHModLoader.JsonCatalogo.StringArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SHModLoader.JsonCatalogo.Default">
+            <summary>
+            The default <see cref="T:System.Text.Json.Serialization.JsonSerializerContext"/> associated with a default <see cref="T:System.Text.Json.JsonSerializerOptions"/> instance.
+            </summary>
+        </member>
+        <member name="P:SHModLoader.JsonCatalogo.GeneratedSerializerOptions">
+            <summary>
+            The source-generated options associated with this context.
+            </summary>
+        </member>
+        <member name="M:SHModLoader.JsonCatalogo.#ctor">
+            <inheritdoc/>
+        </member>
+        <member name="M:SHModLoader.JsonCatalogo.#ctor(System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc/>
+        </member>
+        <member name="M:SHModLoader.JsonCatalogo.GetTypeInfo(System.Type)">
+            <inheritdoc/>
+        </member>
+        <member name="T:SHModLoader.Catalogo">
+            <summary>Acha os mods instalados e decide a ordem de carregamento.</summary>
+        </member>
+        <member name="M:SHModLoader.Catalogo.Todos(System.String,System.Action{System.String})">
+            <summary>Todos os mods validos, ativos ou nao, em ordem de id.</summary>
+        </member>
+        <member name="M:SHModLoader.Catalogo.Ativos(System.String,System.Action{System.String})">
+            <summary>Mods ativos, com as dependencias sempre antes de quem depende delas.</summary>
+        </member>
+        <member name="M:SHModLoader.Catalogo.Resolver(System.Collections.Generic.List{SHModLoader.InfoMod},System.Collections.Generic.Dictionary{System.String,System.String}@)">
+            <summary>Ordena por dependencia. Em recusados: id do mod e a dependencia que faltou.</summary>
+        </member>
+        <member name="T:SHModLoader.Chat">
+            <summary>Chat do jogo. Disponivel a partir de Mod.AoIniciar.</summary>
+        </member>
+        <member name="M:SHModLoader.Chat.Mensagem(System.String,System.Boolean)">
+            <summary>Mostra um texto so para este jogador.</summary>
+        </member>
+        <member name="M:SHModLoader.Chat.Comando(System.String,System.String,System.String,System.Action{System.String[]})">
+            <summary>Cria o comando /nome. Um nome que ja existe e recusado, para nao trocar comandos do jogo ou de outro mod.</summary>
+        </member>
+        <member name="M:SHModLoader.Chat.Executar(System.String)">
+            <summary>Roda um comando como se o jogador digitasse, sem a barra. Valem as permissoes do jogo.</summary>
+        </member>
+        <member name="T:SHModLoader.Mod">
+            <summary>Base de todo mod de codigo. Precisa de um construtor publico sem parametros.</summary>
+        </member>
+        <member name="P:SHModLoader.Mod.Harmony">
+            <summary>Harmony exclusivo deste mod; os patches saem sozinhos se o mod falhar.</summary>
+        </member>
+        <member name="M:SHModLoader.Mod.AoCarregar">
+            <summary>Antes do Main do jogo. Aplique patches aqui; os caminhos e dados do jogo ainda nao existem.</summary>
+        </member>
+        <member name="M:SHModLoader.Mod.AoIniciar(OpenTK.Windowing.Desktop.GameWindow)">
+            <summary>A janela terminou de carregar (OpenGL e conteudo prontos).</summary>
+        </member>
+        <member name="M:SHModLoader.Mod.AoAtualizar(OpenTK.Windowing.Desktop.GameWindow,System.Double)">
+            <summary>A cada quadro de logica, depois do jogo.</summary>
+        </member>
+        <member name="M:SHModLoader.Mod.AoFechar">
+            <summary>O jogo esta fechando.</summary>
+        </member>
+        <member name="T:SHModLoader.Registro">
+            <summary>Log do ML ou de um mod.</summary>
+        </member>
+        <member name="M:SHModLoader.Registro.#ctor(System.String)">
+            <summary>Log do ML ou de um mod.</summary>
+        </member>
+        <member name="T:SHModLoader.TelaMods">
+            <summary>
+            Botao "mods" no menu principal e a tela de mods. Medidas em docs/prototipos/tela-mods.md.
+            Desenha com as funcoes do proprio menu, achadas pela assinatura porque os nomes sao ofuscados.
+            </summary>
+        </member>
+        <member name="M:SHModLoader.TelaMods.Lista(System.Object,System.Boolean,System.Boolean,System.Single,System.Single,System.Single,System.Single)">
+            <summary>true quando o clique mudou a lista.</summary>
+        </member>
+        <member name="T:StartupHook">
+            <summary>
+            O .NET chama Initialize() antes do Main do jogo (DOTNET_STARTUP_HOOKS).
+            A classe precisa ter este nome e ficar sem namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Sem conversao de fim de linha: o SHA-256 em versao.json e dos bytes exatos.
+* -text
